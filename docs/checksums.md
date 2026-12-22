@@ -9,7 +9,7 @@
 | 尾 CRC32 | `p[-4:]` | `zlib.crc32(p[:-4])` | 最后一个 `0x0302 DATA`（不符时返 `0x11`） |
 | 块 CRC32 | `0x0303 VERIFY` | `zlib.crc32(block)` | 每块传完后（默认块 36480、分片 4560） |
 | 节 `hashCompress` | OPKG section header / `0x0301 START` | `sha256(p[0x20:-4])` | `0x0304 VALIDATE`（不符时返 `0x03`） |
-| 外层 `pkgHash` | `file[10:42]` | `sha256(file[42:])` | 整体包头完整性（从 `pkgLen` 起至文件尾） |
+| 外层 `pkgHash` | `file[10:42]` | `sha256(file[42:])` | 6/6 官方样本公式核对；设备端是否单独校验未验证 |
 | `CRC32_OF_IMAGE` | `p[0x40:0x44]` 及尾部 ASCII | 见 §2 | 放入充电盒深睡/充电后延迟复检（不符则回退 `default`） |
 
 > 注：在 `0x0417 APPLY` 阶段还需传入整个 `.bin` 文件的字节长度与整文件标准 `zlib.crc32(file)`；而 OPKG section header 中的 `hash` 字段在实测翻转 1 bit 后仍可通过上传（建议构建时一并填为 `sha256(p[0x20:-4])` 以保持与标准格式一致）。
