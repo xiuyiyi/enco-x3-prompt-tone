@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.sbc
+*.pcm
+out.bin
+final.bin
+tools/lib/
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
